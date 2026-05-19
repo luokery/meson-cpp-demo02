@@ -1,0 +1,10 @@
+# 自定义选项, 可以在mesion中使用
+option('main_exe_name', type: 'string', value: 'hello')
+option('enable_demo', type: 'boolean', value: false, description: '一个开关')
+option('string_demo', type: 'string', value: 'default')
+option('integer_demo', type: 'integer', min: 0, max: 5 , value: 3)
+option('array_demo', type: 'array', value: ['one', 'two'])
+option('optimization_level', type: 'combo', choices: ['none', 'basic', 'full'], value: 'basic')
+option('long_desc', type: 'string', value: 'default', 
+    description: '测试描述' + 
+    ' 描述分行')

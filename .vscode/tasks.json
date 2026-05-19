@@ -1,0 +1,78 @@
+{
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "Compile Debug",
+            "command": "meson compile -C build",
+            "args": [],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            //"dependsOn": ["Build debug setup"], // 不在使用, 因为首次手工构建,避免每次执行任务(每次调试调用需要的时间忍受不了).
+            "dependsOn": ["Copy DLLs and Compile Debug"],
+            "dependsOrder": "sequence",
+            "detail": "调试器生成的任务。"
+        },
+        {
+            "type": "cppbuild",
+            "label": "meson install",
+            "command": "meson install --destdir=. -C build",
+            "args": [],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "调用安装任务, 根据meson安装配置,拷贝编译好的文件。"
+        },
+        {
+            "type": "cppbuild",
+            "label": "Build Release setup",
+            "command": "meson setup build-release --buildtype=release --native-file=meson.native",
+            "args": [],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "detail": "Build release version with meson"
+        },
+        {
+            "type": "cppbuild",
+            "label": "Compile Release",
+            "command": "ninja -C build-release",
+            "args": [],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "dependsOn": ["Build Release setup"],
+            "detail": "Compile release version (auto setup if needed)"
+        }, 
+        {
+            "type": "shell",
+            "label": "Build debug setup",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "if (-not (Test-Path 'build')) { meson setup build --buildtype=debug };"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "detail": "Build debug version with meson"
+        }
+    ],
+    "version": "2.0.0"
+}

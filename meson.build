@@ -1,0 +1,73 @@
+# 项目
+project(
+    'meson_cpp_demo02', 
+    'cpp', 
+    version: files('VERSIONFILE'), 
+    meson_version : '>=1.5.0', 
+    default_options: [
+        'buildtype=debug',
+        'cpp_std=c++20',
+        'warning_level=2',
+    ]
+)
+
+# set up some global vars for compiler, platform, configuration, etc.
+# 设置全局变量: 如: 编译器, 平台, 配置, 运行环境等等
+cc = meson.get_compiler('cpp')
+project_source_root = meson.current_source_dir()
+project_build_root = meson.current_build_dir()
+host_system = host_machine.system()
+
+# 打印变量
+message('编译器名称: ' + cc.get_id())
+message('构建源代码路径: ' + project_source_root)
+message('项目构建路径: ' + project_build_root)
+message('构建文件夹名称: ' + get_option('bindir'))
+message('构建目标系统: ' + host_system)
+
+message('安装路径: ' + join_paths(project_build_root, get_option('bindir')))
+
+# 头文件(inlcude directorie)
+global_inc = include_directories('include')
+
+# -------- 安装配置 --------
+# 将data下的所有文件安装到bin目录: 基于根目录bin = c:\bin
+install_subdir('data', install_dir: get_option('bindir') )
+install_subdir('docs', install_dir: get_option('bindir') )
+install_data('README.md', install_dir: get_option('bindir') )
+
+# 可执行文件
+#install_data(join_paths(project_build_root, 'src', get_option('main_exe_name') + '.exe'), install_dir: join_paths(project_build_root, get_option('bindir')) )
+
+# 需要的dll(子项目和工程内部的库, 在库的meson.build做拷贝配置)
+
+
+# 安装头文件(导出)
+install_headers('include/math/c_add.h', install_dir: join_paths(get_option('bindir'), get_option('includedir'), 'math') )
+
+# 源文件: 子文件夹中使用sources += 添加源文件
+sources = []
+
+# 添加子目录(add subdirectory): 包含子目录的meson.build;
+subdir('src')
+
+# 依赖
+#dependency()
+
+#my_add_lib = shared_library(
+#    'myadd',
+#    ['math/add.cpp', 'math/add.h']
+#)
+
+# 链接子文件夹中的源文件
+#message('----: ' + sources)
+#sources = src_sources
+
+# 编译后的文件名, 编译的文件dependencies: deps, links
+exe = executable(get_option('main_exe_name'), 
+    sources,
+    dependencies: [lib_jsonutil_dep, lib_network_dep],
+    link_with: [libmath_add, libutil_add],
+    include_directories: global_inc,
+    install: true)
+

@@ -1,0 +1,22 @@
+{
+    "files.associations": {
+        "charconv": "cpp",
+        "compare": "cpp",
+        "cstdint": "cpp",
+        "deque": "cpp",
+        "string": "cpp",
+        "vector": "cpp",
+        "memory_resource": "cpp",
+        "optional": "cpp",
+        "functional": "cpp",
+        "memory": "cpp",
+        "format": "cpp",
+        "ostream": "cpp",
+        "string_view": "cpp",
+        "text_encoding": "cpp",
+        "tuple": "cpp",
+        "type_traits": "cpp",
+        "typeinfo": "cpp",
+        "variant": "cpp"
+    }
+}

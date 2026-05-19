@@ -1,0 +1,38 @@
+# inlcude directorie
+global_inc = include_directories('../include')
+
+#deps = cc.find_library('boost_program_options', required: true)
+
+# 源文件: 子文件夹中使用sources += 添加源文件
+sources += files(['main.cpp'])
+
+# add subdirectory: 子文件夹中使用sources += 添加源文件
+subdir('lang')
+subdir('character')
+subdir('util')
+subdir('lib/sharedlib/StringUtil')
+subdir('lib/staticlib/math')
+
+# 包含子项目并获取依赖
+lib_jsonutil_sub = subproject('jsonutil')
+lib_jsonutil_dep = lib_jsonutil_sub.get_variable('lib_jsonutil_dep')
+
+lib_network_sub = subproject('network')
+lib_network_dep = lib_network_sub.get_variable('lib_network_dep')
+
+## 链接子文件夹中的源文件
+#sources += lang_sources
+#sources += character_sources
+#sources += util_sources
+
+## 汇总所有的源文件"如果要在顶级meson编译等情况"
+src_sources = sources
+
+
+# 编译后的文件名, 编译的文件dependencies: deps, links
+#exe = executable(get_option('main_exe_name'), 
+#    sources,
+#    dependencies: [lib_jsonutil_dep, lib_network_dep],
+#    link_with: [libmath_add, libutil_add],
+#    include_directories: global_inc,
+#    install: true)
