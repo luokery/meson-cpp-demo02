@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <format>
 #include <iostream>
+#include <memory>
 
 #include "../include/math/c_add.h"
 #include "../include/util/StringUtil.h"
@@ -14,6 +15,114 @@
 #include "../include/character/Player.h"
 #include "../include/character/Monster.h"
 
+/** */
+// #ifndef SPDLOG_ACTIVE_LEVEL
+// #define SPDLOG_ACTIVE_LEVEL SPDLOG_LEVEL_TRACE
+// #endif
+
+#include "spdlog/spdlog.h"
+#include "spdlog/sinks/stdout_color_sinks.h"
+
+#include <spdlog/async.h>
+#include <spdlog/sinks/rotating_file_sink.h>
+#include <spdlog/sinks/basic_file_sink.h>
+
+
+
+void stdout_example()
+{
+    // create a color multi-threaded logger
+    auto console = spdlog::stdout_color_mt("console");
+    auto err_logger = spdlog::stderr_color_mt("stderr");
+    spdlog::get("console")->info("loggers can be retrieved from a global registry using the spdlog::get(logger_name)");
+    console->info("loggers can be retrieved from a global registry using the spdlog::get(logger_name)");
+    
+    spdlog::get("stderr")->error("loggers can be retrieved from a global registry using the spdlog::get(logger_name)");
+    err_logger->error("loggers can be retrieved from a global registry using the spdlog::get(logger_name)");
+    
+
+
+
+    //auto async_logger = spdlog::async_logger_mt("async_logger", "logs/async_logger.log");
+    //async_logger->info("loggers can be retrieved from a global registry using the spdlog::get(logger_name)");
+    //async_logger->error("loggers can be retrieved from a global registry using the spdlog::get(logger_name)");
+}
+
+void rotating_example()
+{
+    // 1. 初始化全局线程池 (可选，若不调用则使用默认配置: 8192项, 1线程)
+    spdlog::init_thread_pool(8192, 1);
+    
+    // 2. 创建异步轮转文件 Logger
+    auto rotating_logger = spdlog::rotating_logger_mt<spdlog::async_factory>(
+        "async_logger", 
+        "logs/async.log", 
+        1024 * 1024 * 5, // 单文件大小 5MB
+        3                // 保留文件数
+    );
+
+    // 3. 设置日志级别
+    rotating_logger->set_level(spdlog::level::trace);
+    rotating_logger->flush_on(spdlog::level::warn);
+    spdlog::flush_every(std::chrono::seconds(5));
+
+    rotating_logger->info("This is an async log message");
+
+    // 4. 程序退出时务必调用 spdlog::shutdown()
+}
+
+// 初始化日志系统
+void init_logger() {
+    try {
+        // 创建异步日志器（线程池默认1个线程）
+        spdlog::init_thread_pool(8192, 1);
+        
+        // 创建控制台和文件sink
+        auto console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
+        auto file_sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>("logs/app.log", true);
+        
+        // 设置日志格式
+        console_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%^%l%$] [%t] %v");
+        file_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%l] [%t] [%s:%# %!] %v");
+        
+        // 创建异步日志器
+        std::vector<spdlog::sink_ptr> sinks{console_sink, file_sink};
+        auto async_logger = std::make_shared<spdlog::async_logger>(
+            "async_logger", 
+            sinks.begin(), 
+            sinks.end(), 
+            spdlog::thread_pool(), 
+            spdlog::async_overflow_policy::block
+        );
+        
+        // 设置日志级别
+        async_logger->set_level(spdlog::level::debug);
+        spdlog::set_default_logger(async_logger);
+        
+        // 刷新策略：每5秒刷新一次
+        spdlog::flush_every(std::chrono::seconds(5));
+        
+        spdlog::info("Logger initialized successfully!");
+    } 
+    catch (const spdlog::spdlog_ex& ex) {
+        std::cerr << "Log initialization failed: " << ex.what() << std::endl;
+        exit(1);
+    }
+
+    // // 示例日志输出
+    // spdlog::debug("This is a debug message");
+    // spdlog::info("Welcome to spdlog!");
+    // spdlog::warn("This is a warning");
+    // spdlog::error("This is an error message");
+    
+    // // 格式化日志
+    // int count = 3;
+    // spdlog::info("Formatted message with arguments: {}, {:.2f}", count, 3.14159);
+    
+    // // 带源文件位置的日志
+    // SPDLOG_LOGGER_TRACE(spdlog::default_logger(), "This is a trace message (should not show)");
+    // SPDLOG_LOGGER_DEBUG(spdlog::default_logger(), "This message should be at line {}", __LINE__);
+}
 
 int main()
 {
@@ -69,6 +178,29 @@ int main()
     Player player;
     player.setName("hello object!");
     printf("player.name = %s\n", player.getName().c_str());
+
+    stdout_example();
+
+    rotating_example();
+
+    init_logger();
+    
+    // 示例日志输出
+    spdlog::debug("This is a debug message");
+    spdlog::info("Welcome to spdlog!");
+    spdlog::warn("This is a warning");
+    spdlog::error("This is an error message");
+    
+    // 格式化日志
+    int count = 3;
+    spdlog::info("Formatted message with arguments: {}, {:.2f}", count, 3.14159);
+    
+    // 带源文件位置的日志
+    SPDLOG_LOGGER_TRACE(spdlog::default_logger(), "This is a trace message (should not show)");
+    SPDLOG_LOGGER_DEBUG(spdlog::default_logger(), "This message should be at line {}", __LINE__);
+
+    // 程序退出前
+    spdlog::shutdown(); // 推荐方式，安全等待所有日志落盘
 
     return 0;
 }

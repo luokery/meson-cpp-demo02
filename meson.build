@@ -45,6 +45,9 @@ install_data('README.md', install_dir: get_option('bindir') )
 # 安装头文件(导出)
 install_headers('include/math/c_add.h', install_dir: join_paths(get_option('bindir'), get_option('includedir'), 'math') )
 
+# 设置 SPDLOG_ACTIVE_LEVEL 为 INFO (其他可选值: TRACE, DEBUG, INFO, WARN, ERROR, CRITICAL, OFF)
+add_project_arguments('-DSPDLOG_ACTIVE_LEVEL=SPDLOG_LEVEL_TRACE', language: 'cpp')
+
 # 源文件: 子文件夹中使用sources += 添加源文件
 sources = []
 
@@ -53,6 +56,10 @@ subdir('src')
 
 # 依赖
 #dependency()
+# 使用系统安装的 spdlog（需已安装）
+#spdlog_dep = dependency('spdlog', required: false)
+#spdlog_dep = subproject('spdlog').get_variable('spdlog_dep')
+
 
 #my_add_lib = shared_library(
 #    'myadd',
@@ -66,7 +73,7 @@ subdir('src')
 # 编译后的文件名, 编译的文件dependencies: deps, links
 exe = executable(get_option('main_exe_name'), 
     sources,
-    dependencies: [lib_jsonutil_dep, lib_network_dep],
+    dependencies: [lib_jsonutil_dep, lib_network_dep, lib_spdlog_dep],
     link_with: [libmath_add, libutil_add],
     include_directories: global_inc,
     install: true)

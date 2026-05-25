@@ -20,6 +20,13 @@ lib_jsonutil_dep = lib_jsonutil_sub.get_variable('lib_jsonutil_dep')
 lib_network_sub = subproject('network')
 lib_network_dep = lib_network_sub.get_variable('lib_network_dep')
 
+lib_spdlog_dep = dependency('spdlog', required: false)
+if not lib_spdlog_dep.found()
+    cmake = import('cmake')
+    lib_spdlog_cmake = cmake.subproject('spdlog')
+    lib_spdlog_dep = lib_spdlog_cmake.dependency('spdlog')
+endif
+
 ## 链接子文件夹中的源文件
 #sources += lang_sources
 #sources += character_sources
