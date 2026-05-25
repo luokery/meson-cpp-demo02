@@ -27,7 +27,7 @@
 #include <spdlog/sinks/rotating_file_sink.h>
 #include <spdlog/sinks/basic_file_sink.h>
 
-
+#include <yaml-cpp/yaml.h>
 
 void stdout_example()
 {
@@ -124,6 +124,11 @@ void init_logger() {
     // SPDLOG_LOGGER_DEBUG(spdlog::default_logger(), "This message should be at line {}", __LINE__);
 }
 
+void init_yaml() {
+    YAML::Node config = YAML::LoadFile("config/config.yaml");
+    std::string name = config["name"].as<std::string>();
+    printf("--------yaml :name = %s\n", name.c_str());
+}
 int main()
 {
 
@@ -182,6 +187,8 @@ int main()
     stdout_example();
 
     rotating_example();
+
+    init_yaml();
 
     init_logger();
     

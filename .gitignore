@@ -69,3 +69,4 @@ Testing/
 .cache/
 subprojects/spdlog*/
 subprojects/packagecache/
+subprojects/yaml-cpp-yaml-cpp-0.9.0/

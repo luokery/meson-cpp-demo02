@@ -32,9 +32,10 @@ global_inc = include_directories('include')
 
 # -------- 安装配置 --------
 # 将data下的所有文件安装到bin目录: 基于根目录bin = c:\bin
-install_subdir('data', install_dir: get_option('bindir') )
-install_subdir('docs', install_dir: get_option('bindir') )
-install_data('README.md', install_dir: get_option('bindir') )
+install_subdir( 'data', install_dir: get_option('bindir') )
+install_subdir( 'docs', install_dir: get_option('bindir') )
+install_subdir( 'config', install_dir: get_option('bindir') )
+install_data( 'README.md', install_dir: get_option('bindir') )
 
 # 可执行文件
 #install_data(join_paths(project_build_root, 'src', get_option('main_exe_name') + '.exe'), install_dir: join_paths(project_build_root, get_option('bindir')) )
@@ -73,7 +74,7 @@ subdir('src')
 # 编译后的文件名, 编译的文件dependencies: deps, links
 exe = executable(get_option('main_exe_name'), 
     sources,
-    dependencies: [lib_jsonutil_dep, lib_network_dep, lib_spdlog_dep],
+    dependencies: [lib_jsonutil_dep, lib_network_dep, lib_spdlog_dep, lib_yamlcpp_dep],
     link_with: [libmath_add, libutil_add],
     include_directories: global_inc,
     install: true)
