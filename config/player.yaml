@@ -1,0 +1,17 @@
+name: zs
+sex: male
+age: 18
+inventory:
+  - 
+    id: 10002011
+    name: sword
+  - 
+    id: 10002012
+    name: shield
+  - 
+    id: 10002013
+    name: armor
+lstLoginDateTime: 2023-08-01 12:00:00
+datetime: 2018-02-17T15:02:31+08:00    #时间使用ISO 8601格式，时间和日期之间使用T连接，最后使用+代表时区
+ 
+

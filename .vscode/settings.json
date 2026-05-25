@@ -96,7 +96,11 @@
         "thread": "cpp",
         "unordered_set": "cpp",
         "valarray": "cpp",
-        "xtree": "cpp"
+        "xtree": "cpp",
+        "coroutine": "cpp",
+        "*.rh": "cpp",
+        "cassert": "cpp",
+        "cfloat": "cpp"
     },
     "C_Cpp.default.compileCommands": "c:\\Users\\kunkka\\meson-cpp-demo02\\builddir/compile_commands.json",
     "C_Cpp.default.configurationProvider": "mesonbuild.mesonbuild"

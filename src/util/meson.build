@@ -1,7 +1,7 @@
 # add source files
 #sources = files('StringUtil.cpp', 'DateUtil.cpp')
 #sources2 = files('DateUtil.cpp')
-util_sources = files(['DateUtil.cpp'])
+util_sources = files(['DateUtil.cpp', 'YamlUtil.cpp'])
 
 sources += util_sources
 
