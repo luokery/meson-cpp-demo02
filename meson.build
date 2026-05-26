@@ -61,7 +61,7 @@ subdir('src')
 #spdlog_dep = dependency('spdlog', required: false)
 #spdlog_dep = subproject('spdlog').get_variable('spdlog_dep')
 
-# 第三方库或者源文件
+# 第三方库或者源文件: mylib加入dependencies中, third_party_inc加入include_directories中
 #mylib = cc.find_library('mylib', dirs: join_paths(meson.source_root(), 'third_party', 'lib'))
 third_party_inc = include_directories('third_party/include')
 
