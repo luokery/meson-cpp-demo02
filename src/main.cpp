@@ -218,6 +218,7 @@ int main()
     // 带源文件位置的日志
     SPDLOG_LOGGER_TRACE(spdlog::default_logger(), "This is a trace message (should not show)");
     SPDLOG_LOGGER_DEBUG(spdlog::default_logger(), "This message should be at line {}", __LINE__);
+    SPDLOG_LOGGER_ERROR(spdlog::default_logger(), "This message should be at line {}", __LINE__);
 
     // 程序退出前
 

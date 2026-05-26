@@ -3,7 +3,7 @@
 #sources2 = files('DateUtil.cpp')
 lib_sources_stringutil = files(['StringUtil.cpp'])
 
-sources += lib_sources_stringutil
+global_sources += lib_sources_stringutil
 
 # 编译配置
 build_soversion = '1'

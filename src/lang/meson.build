@@ -2,7 +2,7 @@
 
 lang_sources = files('Object.cpp', 'GameObject.cpp')
 
-sources += lang_sources
+global_sources += lang_sources
 
 
 

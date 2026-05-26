@@ -4,5 +4,5 @@
 
 character_sources = files('Player.cpp', 'Monster.cpp', 'Item.cpp')
 
-sources += character_sources
+global_sources += character_sources
 

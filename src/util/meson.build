@@ -3,7 +3,7 @@
 #sources2 = files('DateUtil.cpp')
 util_sources = files(['DateUtil.cpp', 'YamlUtil.cpp'])
 
-sources += util_sources
+global_sources += util_sources
 
 # 编译配置
 build_soversion = '1'

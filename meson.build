@@ -27,8 +27,7 @@ message('构建目标系统: ' + host_system)
 
 message('安装路径: ' + join_paths(project_build_root, get_option('bindir')))
 
-# 头文件(inlcude directorie)
-global_inc = include_directories('include')
+
 
 # -------- 安装配置 --------
 # 将data下的所有文件安装到bin目录: 基于根目录bin = c:\bin
@@ -49,8 +48,14 @@ install_headers('include/math/c_add.h', install_dir: join_paths(get_option('bind
 # 设置 SPDLOG_ACTIVE_LEVEL 为 INFO (其他可选值: TRACE, DEBUG, INFO, WARN, ERROR, CRITICAL, OFF)
 add_project_arguments('-DSPDLOG_ACTIVE_LEVEL=SPDLOG_LEVEL_TRACE', language: 'cpp')
 
-# 源文件: 子文件夹中使用sources += 添加源文件
-sources = []
+# 源文件: 子文件夹中使用global_sources += 添加源文件;
+global_sources = []
+# 依赖: 子文件夹中使用global_deps += 添加依赖;
+global_deps = []
+# 头文件: (inlcude directorie)
+global_inc = include_directories('include')
+# 链接: 
+global_link_with = []
 
 # 添加子目录(add subdirectory): 包含子目录的meson.build;
 subdir('src')
@@ -74,11 +79,13 @@ third_party_inc = include_directories('third_party/include')
 #message('----: ' + sources)
 #sources = src_sources
 
+#dependencies:[lib_jsonutil_dep, lib_network_dep, lib_spdlog_dep, lib_yamlcpp_dep],
+#link_with: [libmath_add, libutil_add],
 # 编译后的文件名, 编译的文件dependencies: deps, links
 exe = executable(get_option('main_exe_name'), 
-    sources,
-    dependencies: [lib_jsonutil_dep, lib_network_dep, lib_spdlog_dep, lib_yamlcpp_dep],
-    link_with: [libmath_add, libutil_add],
+    global_sources,
+    dependencies: global_deps,
+    link_with: global_link_with,
     include_directories: [global_inc, third_party_inc],
     install: true)
 
