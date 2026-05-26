@@ -61,6 +61,9 @@ subdir('src')
 #spdlog_dep = dependency('spdlog', required: false)
 #spdlog_dep = subproject('spdlog').get_variable('spdlog_dep')
 
+# 第三方库或者源文件
+#mylib = cc.find_library('mylib', dirs: join_paths(meson.source_root(), 'third_party', 'lib'))
+third_party_inc = include_directories('third_party/include')
 
 #my_add_lib = shared_library(
 #    'myadd',
@@ -76,6 +79,6 @@ exe = executable(get_option('main_exe_name'),
     sources,
     dependencies: [lib_jsonutil_dep, lib_network_dep, lib_spdlog_dep, lib_yamlcpp_dep],
     link_with: [libmath_add, libutil_add],
-    include_directories: global_inc,
+    include_directories: [global_inc, third_party_inc],
     install: true)
 

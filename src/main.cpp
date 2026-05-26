@@ -81,13 +81,20 @@ void init_logger() {
         // 创建控制台和文件sink
         auto console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
         auto file_sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>("logs/app.log", true);
-        
+        auto rotating_logger = std::make_shared<spdlog::sinks::rotating_file_sink_mt>(
+            "logs/rotating_logger.log", 
+            1024 * 1024 * 5, // 单文件大小 5MB
+            3                // 保留文件数
+        );
+
+        console_sink->set_level(spdlog::level::trace);
         // 设置日志格式
         console_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%^%l%$] [%t] %v");
         file_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%l] [%t] [%s:%# %!] %v");
+        rotating_logger->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%l] [%t] [%s:%#|<%!>] %v");
         
         // 创建异步日志器
-        std::vector<spdlog::sink_ptr> sinks{console_sink, file_sink};
+        std::vector<spdlog::sink_ptr> sinks{console_sink, file_sink, rotating_logger};
         auto async_logger = std::make_shared<spdlog::async_logger>(
             "async_logger01", 
             sinks.begin(), 
@@ -214,7 +221,7 @@ int main()
 
     // 程序退出前
 
-        spdlog::default_logger()->flush();
-        spdlog::shutdown(); // 推荐方式，安全等待所有日志落盘
+    spdlog::default_logger()->flush();
+    spdlog::shutdown(); // 推荐方式，安全等待所有日志落盘
     return 0;
 }
